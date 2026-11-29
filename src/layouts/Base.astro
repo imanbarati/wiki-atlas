@@ -1,0 +1,55 @@
+---
+interface Props { title: string; description: string; canonical: string; lang?: string; }
+const { title, description, canonical, lang = 'en' } = Astro.props;
+const site = Astro.site?.toString().replace(/\/$/, '') || '';
+const url = `${site}${canonical}`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  url,
+  inLanguage: lang,
+};
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === 'Wiki Atlas' ? title : `${title} · Wiki Atlas`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <style is:global>
+      :root { --bg:#0b1020; --surface:#111a2e; --ink:#f4f6fb; --muted:#a9b4c9; --accent:#38bdf8; --space:8px; }
+      * { box-sizing:border-box; margin:0; padding:0; }
+      body { background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif; line-height:1.65; }
+      main { max-width:760px; margin:0 auto; padding:calc(var(--space)*5) calc(var(--space)*2); }
+      h1 { font-size:2rem; letter-spacing:-.02em; margin-bottom:calc(var(--space)*2); }
+      p { color:var(--muted); margin-bottom:calc(var(--space)*2); }
+      a { color:var(--accent); }
+      .card { background:var(--surface); border-radius:12px; padding:calc(var(--space)*3); margin-bottom:calc(var(--space)*2); }
+      .langs { display:flex; gap:var(--space); margin-bottom:calc(var(--space)*4); }
+      article p { margin-bottom:calc(var(--space)*2); }
+      /* One named effect: paper-reveal */
+      .paper-reveal { animation: paper-reveal .5s ease-out both; }
+      @keyframes paper-reveal { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+      @media (prefers-reduced-motion: reduce) { .paper-reveal { animation:none; } }
+      [dir="rtl"] { text-align:right; }
+    </style>
+  </head>
+  <body>
+    <main class="paper-reveal">
+      <nav class="langs"><a href="/">English</a><a href="/fa/">فارسی</a></nav>
+      <slot />
+    </main>
+  </body>
+</html>

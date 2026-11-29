@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+const posts = await Astro.glob('../../content/wiki/fa/*.md');
+const items = posts.map((p) => ({
+  url: p.url,
+  title: p.frontmatter.title,
+  description: p.frontmatter.description,
+}));
+---
+<Base title="ویکی اطلس" description="رابط دانشنامهای ساختهشده از خلاصههای عمومی ویکیپدیا." canonical="/fa/" lang="fa">
+  <h1>ویکی اطلس</h1>
+  <p>رابط دانشنامهای ساختهشده از خلاصههای عمومی ویکیپدیا. مجموعهای گزیدشده، نه کل ویکیپدیا.</p>
+  <section aria-label="مقالات فارسی">
+    {items.map((item) => (
+      <div class="card">
+        <h2><a href={item.url}>{item.title}</a></h2>
+        <p>{item.description}</p>
+      </div>
+    ))}
+  </section>
+</Base>

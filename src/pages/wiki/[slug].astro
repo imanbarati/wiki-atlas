@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+export async function getStaticPaths() {
+  const posts = await Astro.glob('../../content/wiki/en/*.md');
+  return posts.map((post) => ({
+    params: { slug: post.frontmatter.slug },
+    props: { post, lang: 'en' },
+  }));
+}
+const { post, lang } = Astro.props;
+const { Content } = post;
+---
+<Base title={post.frontmatter.title} description={post.frontmatter.description} canonical={`/wiki/${post.frontmatter.slug}/`} lang={lang}>
+  <article>
+    <h1>{post.frontmatter.title}</h1>
+    <p><a href={post.frontmatter.source}>Source: Wikipedia</a> · Wikibase {post.frontmatter.wikibase}</p>
+    <Content />
+  </article>
+</Base>

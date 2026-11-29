@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+const posts = await Astro.glob('../content/wiki/en/*.md');
+const items = posts.map((p) => ({
+  url: p.url,
+  title: p.frontmatter.title,
+  description: p.frontmatter.description,
+}));
+---
+<Base title="Wiki Atlas" description="An original, SEO-first encyclopedia mirror built from public Wikipedia summaries." canonical="/">
+  <h1>Wiki Atlas</h1>
+  <p>An original encyclopedia interface built from public Wikipedia summaries. Curated subset, not a full dump.</p>
+  <section aria-label="English articles">
+    {items.map((item) => (
+      <div class="card">
+        <h2><a href={item.url}>{item.title}</a></h2>
+        <p>{item.description}</p>
+      </div>
+    ))}
+  </section>
+</Base>
