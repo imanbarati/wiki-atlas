@@ -1,0 +1,7 @@
+<mediawiki xmlns="http://www.mediawiki.org/xml/export-0.11/">
+<page><title>تهران</title><ns>0</ns><id>1</id><revision><id>10</id><timestamp>2026-12-01T00:00:00Z</timestamp><text>'''تهران''' پایتخت [[ایران]] است. {{جعبه}} &lt;ref&gt;x&lt;/ref&gt;
+== تاریخ ==
+متن [https://example.com پیوند] نمونه.</text></revision></page>
+<page><title>تغییرمسیر</title><ns>0</ns><id>2</id><redirect title="تهران"/><revision><id>11</id><text>#REDIRECT [[تهران]]</text></revision></page>
+<page><title>رده:شهرها</title><ns>14</ns><id>3</id><revision><id>12</id><text>رده</text></revision></page>
+</mediawiki>
