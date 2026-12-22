@@ -124,7 +124,7 @@ def run(kind, inp, out, limit):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(out / "index.sqlite")
     # Bulk-load tuning: index is rebuilt from scratch, crash safety not needed.
-    db.executescript("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF;"
+    db.executescript("PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;"
                      "PRAGMA cache_size=-262144; PRAGMA temp_store=MEMORY;")
     db.executescript("""
       DROP TABLE IF EXISTS articles; DROP TABLE IF EXISTS articles_fts;
@@ -155,7 +155,8 @@ def run(kind, inp, out, limit):
             fh = open(out / f"articles-{shard_no:05d}.ndjson", "w", encoding="utf-8")
             db.commit()
         if n % 10000 == 0:
-            print(f"{n} articles, {time.time()-t0:.0f}s", file=sys.stderr)
+            flush(); db.commit(); fh.flush()
+            print(f"{n} articles, {time.time()-t0:.0f}s", file=sys.stderr, flush=True)
         if limit and n >= limit: break
     flush()
     fh.close()
