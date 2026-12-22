@@ -123,6 +123,9 @@ def iter_grokipedia(path):
 def run(kind, inp, out, limit):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(out / "index.sqlite")
+    # Bulk-load tuning: index is rebuilt from scratch, crash safety not needed.
+    db.executescript("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF;"
+                     "PRAGMA cache_size=-262144; PRAGMA temp_store=MEMORY;")
     db.executescript("""
       DROP TABLE IF EXISTS articles; DROP TABLE IF EXISTS articles_fts;
       CREATE TABLE articles(id TEXT, source TEXT, lang TEXT, title TEXT,
@@ -133,13 +136,19 @@ def run(kind, inp, out, limit):
     n = shard_no = in_shard = 0
     fh = open(out / f"articles-{shard_no:05d}.ndjson", "w", encoding="utf-8")
     t0 = time.time()
+    batch = []
+    def flush():
+        if not batch: return
+        db.executemany("INSERT INTO articles VALUES (?,?,?,?,?,?,?,?)",
+                       [(a["id"], a["source"], a["lang"], a["title"], a["slug"],
+                         a["url"], a["license"], a["body"]) for a in batch])
+        db.executemany("INSERT INTO articles_fts(title, body) VALUES (?,?)",
+                       [(a["title"], a["body"]) for a in batch])
+        batch.clear()
     for art in it:
         fh.write(json.dumps(art, ensure_ascii=False) + "\n")
-        db.execute("INSERT INTO articles VALUES (?,?,?,?,?,?,?,?)",
-                   (art["id"], art["source"], art["lang"], art["title"],
-                    art["slug"], art["url"], art["license"], art["body"]))
-        db.execute("INSERT INTO articles_fts(title, body) VALUES (?,?)",
-                   (art["title"], art["body"]))
+        batch.append(art)
+        if len(batch) >= 2000: flush()
         n += 1; in_shard += 1
         if in_shard >= SHARD:
             fh.close(); shard_no += 1; in_shard = 0
@@ -148,7 +157,12 @@ def run(kind, inp, out, limit):
         if n % 10000 == 0:
             print(f"{n} articles, {time.time()-t0:.0f}s", file=sys.stderr)
         if limit and n >= limit: break
-    fh.close(); db.commit(); db.close()
+    flush()
+    fh.close()
+    db.execute("CREATE INDEX IF NOT EXISTS idx_articles_slug ON articles(slug)")
+    db.execute("CREATE INDEX IF NOT EXISTS idx_articles_title ON articles(title)")
+    db.execute("INSERT INTO articles_fts(articles_fts) VALUES('optimize')")
+    db.commit(); db.close()
     manifest = {"kind": kind, "input": inp, "articles": n,
                 "shards": shard_no + 1, "seconds": round(time.time() - t0, 1),
                 "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}

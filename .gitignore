@@ -2,3 +2,7 @@ node_modules/
 dist/
 .env
 *.log
+data/
+*.bz2
+*.ndjson
+index.sqlite
