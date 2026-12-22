@@ -1,0 +1,26 @@
+# Copy to wrangler.toml and fill in real values at deploy time.
+# Do not commit the filled-in copy if it gains account-specific IDs you
+# would rather keep private; no secrets belong in this file either way.
+name = "wikiatlas-fa"
+main = "src/index.js"
+compatibility_date = "2026-12-22"
+workers_dev = true
+
+# D1 database holding the imported corpus (articles + articles_fts).
+# Create with: npx wrangler d1 create wikiatlas-fa
+[[d1_databases]]
+binding = "DB"
+database_name = "wikiatlas-fa"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Optional: R2 bucket for the NDJSON shards + raw dump (archive/refresh
+# source; the Worker itself reads only D1).
+# Create with: npx wrangler r2 bucket create wikiatlas-corpus
+# [[r2_buckets]]
+# binding = "CORPUS"
+# bucket_name = "wikiatlas-corpus"
+
+# Optional: serve under the site's domain instead of *.workers.dev.
+# [[routes]]
+# pattern = "example.com/fa/*"
+# zone_name = "example.com"
