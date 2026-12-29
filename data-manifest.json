@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "updated": "2026-12-29",
+  "corpora": [
+    {
+      "kind": "fawiki",
+      "lang": "fa",
+      "dump": "20261201",
+      "articles": 1116959,
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://dumps.wikimedia.org/fawiki/20261201/fawiki-20261201-pages-articles-multistream.xml.bz2",
+      "source_sha1": "a294101ba0f91d39d805935b897854e1295948b5",
+      "mirror": {
+        "type": "github-release",
+        "repo": "imanbarati/wiki-atlas-data-1",
+        "tag": "fa-20261201",
+        "shards": [
+          {
+            "file": "articles-00000.ndjson.gz",
+            "bytes": 109648923,
+            "sha256": "48261bf2b0677e91532b061b1625969f4278833ed7117f725c8c7be913866d39"
+          },
+          {
+            "file": "articles-00001.ndjson.gz",
+            "bytes": 45269120,
+            "sha256": "8159f93a4b09f314d208f38191ac9aeb371ccef12f6349bae00e8a48f898a8fe"
+          },
+          {
+            "file": "articles-00002.ndjson.gz",
+            "bytes": 22629995,
+            "sha256": "85d891a0d7e1ed99bf0b4ff674a95cabaf081eb97ccfe3b9470193278d23f485"
+          },
+          {
+            "file": "articles-00003.ndjson.gz",
+            "bytes": 36307872,
+            "sha256": "f81ffabcab6eb63f5a24a4a24aa5855d99254f10b4ecaeda1e797856acf18542"
+          },
+          {
+            "file": "articles-00004.ndjson.gz",
+            "bytes": 13091862,
+            "sha256": "a48d43b7ac3bc6a487f39b471084ad0fb407bf49db1bfaf0efb763050887746a"
+          },
+          {
+            "file": "articles-00005.ndjson.gz",
+            "bytes": 24890883,
+            "sha256": "c92153a8bb3083a1c657b91cc022d6c19d549bd75b7a38fce79e66c28c0328bf"
+          },
+          {
+            "file": "articles-00006.ndjson.gz",
+            "bytes": 17440658,
+            "sha256": "e73d185647bee1c1e14c778a52e67d7b8d92bcd6124833b93bea16cb9cdf7943"
+          },
+          {
+            "file": "articles-00007.ndjson.gz",
+            "bytes": 21901334,
+            "sha256": "488bb31bf65700c0b2642046484d4157561aeed187b2d433da565e6643212825"
+          },
+          {
+            "file": "articles-00008.ndjson.gz",
+            "bytes": 28213764,
+            "sha256": "d3a10449a588f8312d87636cdf158a7be4839fde905da884f14c8f0a80f5f48f"
+          },
+          {
+            "file": "articles-00009.ndjson.gz",
+            "bytes": 31462369,
+            "sha256": "afd28115154f653073e0ee6598992d346d1ecd11304edd51ae2fc291ccf91986"
+          },
+          {
+            "file": "articles-00010.ndjson.gz",
+            "bytes": 12633878,
+            "sha256": "93af41ce714af2d2470e382791798ec51334f49aa03b93e9845434c4ac72187e"
+          },
+          {
+            "file": "articles-00011.ndjson.gz",
+            "bytes": 20526685,
+            "sha256": "ade99b36c484d18953be0ca8c9930f78cfaddd8d219c3a27901d6556f4536f7e"
+          },
+          {
+            "file": "articles-00012.ndjson.gz",
+            "bytes": 18619916,
+            "sha256": "503032ac39c62cd59fecdef37735292d036436d669b0e7e41c19b46768855f9c"
+          },
+          {
+            "file": "articles-00013.ndjson.gz",
+            "bytes": 27176414,
+            "sha256": "dea07cd16c2833b4e401ca5433c17e91f9ade6a0ab698064d79966f9accd67d9"
+          },
+          {
+            "file": "articles-00014.ndjson.gz",
+            "bytes": 29392568,
+            "sha256": "7c676661f654494cb7be34e67afdd3cc6296d760b4f7dac8560628a9af51b122"
+          },
+          {
+            "file": "articles-00015.ndjson.gz",
+            "bytes": 21667168,
+            "sha256": "87739ed41fe8a53a85e51e072deb19eb5a191f2613d3b3817a563b046435716e"
+          },
+          {
+            "file": "articles-00016.ndjson.gz",
+            "bytes": 21880639,
+            "sha256": "3416d35f58f00116710b2c6b2972c4f50bb28c34524bc1bb563dc0d4cd7db755"
+          },
+          {
+            "file": "articles-00017.ndjson.gz",
+            "bytes": 14252813,
+            "sha256": "0f9b1da5ebdb4a311aee0d6ac345f2ad7c499e568f99a484a48c92b1ab42080d"
+          },
+          {
+            "file": "articles-00018.ndjson.gz",
+            "bytes": 30461406,
+            "sha256": "20bfbc9817f6cb8153160b3c06dd265b9dd7a253cd1b0a2d0c3e6ae3742d9d28"
+          },
+          {
+            "file": "articles-00019.ndjson.gz",
+            "bytes": 29768307,
+            "sha256": "e26e9a5aec3c148bf7107de2decb93aec5fb1d23c8d88600605909c51cedee7d"
+          },
+          {
+            "file": "articles-00020.ndjson.gz",
+            "bytes": 42181697,
+            "sha256": "7edc357c72cad52c3fde16c866cbaf2f995041d440336e44e3c67f0a8657ec12"
+          },
+          {
+            "file": "articles-00021.ndjson.gz",
+            "bytes": 82993016,
+            "sha256": "8324f21dfbc26e64d619787169a70903dfcb78b7e4a459ca8fc8238244b9d252"
+          },
+          {
+            "file": "articles-00022.ndjson.gz",
+            "bytes": 10297354,
+            "sha256": "1c5c90ff9ac090fbf52a60bfc4072905359aaed2d8c820ec4680e154113ff95a"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "simplewiki",
+      "lang": "en-simple",
+      "dump": "20261201",
+      "articles": 286913,
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://dumps.wikimedia.org/simplewiki/20261201/simplewiki-20261201-pages-articles.xml.bz2",
+      "source_sha1": "45d9dbd784f43f9d046787f218cc9adb7cac0e1b",
+      "mirror": null
+    },
+    {
+      "kind": "zhwiki",
+      "lang": "zh",
+      "dump": "20261201",
+      "articles": null,
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://dumps.wikimedia.org/zhwiki/20261201/zhwiki-20261201-pages-articles.xml.bz2",
+      "source_sha1": "be6459a05dcc56a391878fa0b58066a796013247",
+      "mirror": null
+    },
+    {
+      "kind": "enwiki-titles",
+      "lang": "en",
+      "dump": "20261201",
+      "titles": 19399829,
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://dumps.wikimedia.org/enwiki/20261201/enwiki-20261201-all-titles-in-ns0.gz",
+      "source_sha1": "f18225125048be1fc3b10c8e15fa742e56e93873",
+      "mirror": null
+    },
+    {
+      "kind": "enwiki-full",
+      "note": "26.0 GB Wikimedia articles dump skipped; stream omarkamali/wikipedia-monthly on HF (~15.2 GB clean Parquet, CC-BY-SA-4.0, export 20260501 seen 2026-12-29)"
+    }
+  ]
+}

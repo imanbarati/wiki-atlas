@@ -18,6 +18,27 @@ python3 scripts/import_dump.py fawiki \
 Namespace 0 only, redirects skipped, wikitext reduced to plain text for
 search/snippets. Every record keeps its source URL + license for attribution.
 
+
+## Chinese / Simple English / English titles (20261201, added 2026-12-29)
+
+Reasonably-small set chosen over full enwiki (26.0 GB articles dump):
+zh full articles 3.47 GB, Simple English full 0.36 GB, English ns0 titles
+0.11 GB. Full English clean text: stream `omarkamali/wikipedia-monthly`
+on Hugging Face (~15.2 GB Parquet, CC-BY-SA-4.0) instead of storing 26 GB.
+
+```bash
+curl -O https://dumps.wikimedia.org/zhwiki/20261201/zhwiki-20261201-pages-articles.xml.bz2
+python3 scripts/import_dump.py zhwiki --input zhwiki-20261201-pages-articles.xml.bz2 --out data/zhwiki
+curl -O https://dumps.wikimedia.org/simplewiki/20261201/simplewiki-20261201-pages-articles.xml.bz2
+python3 scripts/import_dump.py simplewiki --input simplewiki-20261201-pages-articles.xml.bz2 --out data/simplewiki
+curl -O https://dumps.wikimedia.org/enwiki/20261201/enwiki-20261201-all-titles-in-ns0.gz
+python3 scripts/import_dump.py enwiki-titles --input enwiki-20261201-all-titles-in-ns0.gz --out data/enwiki-titles
+```
+
+zh index uses FTS5 trigram tokenizer (Chinese has no word spaces;
+substring search for queries >=3 chars, exact/prefix title tiers below that).
+Distribution/mirroring design: see DISTRIBUTION.md.
+
 ## Grokipedia (route decision pending)
 
 No official dump/API. The importer already accepts the Hugging Face v0.1

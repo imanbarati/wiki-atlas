@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """WikiAtlas dump importer (stdlib only).
 
-Farsi Wikipedia: stream a pages-articles XML dump (.xml, .xml.bz2, .xml.gz)
-into NDJSON shards + a SQLite FTS5 index. Memory stays flat regardless of
-dump size; nothing is loaded whole.
+Wikimedia Wikipedia (fawiki/zhwiki/simplewiki/enwiki/...): stream a
+pages-articles XML dump (.xml, .xml.bz2, .xml.gz) into NDJSON shards + a
+SQLite FTS5 index. Memory stays flat regardless of dump size.
+Titles dumps (enwiki-titles): all-titles-in-ns0.gz -> title-only index.
 
 Grokipedia: stream an NDJSON dump (.ndjson, .ndjson.gz) the same way.
 Field names are probed flexibly (title/name, content/text/body/markdown).
@@ -12,6 +13,12 @@ Examples:
   python3 scripts/import_dump.py fawiki \
     --input fawiki-20261201-pages-articles-multistream.xml.bz2 \
     --out data/fawiki
+  python3 scripts/import_dump.py zhwiki \
+    --input zhwiki-20261201-pages-articles.xml.bz2 --out data/zhwiki
+  python3 scripts/import_dump.py simplewiki \
+    --input simplewiki-20261201-pages-articles.xml.bz2 --out data/simplewiki
+  python3 scripts/import_dump.py enwiki-titles \
+    --input enwiki-20261201-all-titles-in-ns0.gz --out data/enwiki-titles
   python3 scripts/import_dump.py grokipedia \
     --input grokipedia_scrape.ndjson --out data/grokipedia --limit 1000
 
@@ -60,8 +67,16 @@ def wikitext_to_text(s):
 
 def local(tag): return tag.rsplit("}", 1)[-1]
 
-def iter_fawiki(path):
+WIKIS = {  # kind -> (lang, host)
+    "fawiki": ("fa", "fa.wikipedia.org"),
+    "zhwiki": ("zh", "zh.wikipedia.org"),
+    "simplewiki": ("en-simple", "simple.wikipedia.org"),
+    "enwiki": ("en", "en.wikipedia.org"),
+}
+
+def iter_wiki(path, kind):
     """Yield article dicts from a MediaWiki XML dump, ns=0, no redirects."""
+    lang, host = WIKIS[kind]
     with open_maybe(path) as fh:
         page = {}
         for event, el in ET.iterparse(fh, events=("end",)):
@@ -71,10 +86,10 @@ def iter_fawiki(path):
                     body = wikitext_to_text(page.get("text", ""))
                     if body:
                         yield {
-                            "source": "fawiki", "lang": "fa",
+                            "source": kind, "lang": lang,
                             "id": page.get("id"), "title": page["title"],
                             "slug": page["title"].replace(" ", "_"),
-                            "url": "https://fa.wikipedia.org/wiki/" + page["title"].replace(" ", "_"),
+                            "url": f"https://{host}/wiki/" + page["title"].replace(" ", "_"),
                             "license": "CC BY-SA 4.0",
                             "rev_id": page.get("rev_id"), "timestamp": page.get("timestamp"),
                             "body": body,
@@ -91,6 +106,21 @@ def iter_fawiki(path):
                 page["redirect"] = el.get("title")
             elif name == "text":
                 page["text"] = el.text or ""
+
+def iter_titles(path, kind="enwiki-titles"):
+    """Yield title-only records from an all-titles-in-ns0 dump (.gz)."""
+    lang, host = ("en", "en.wikipedia.org")
+    with open_maybe(path) as fh:
+        for raw in fh:
+            title = raw.decode("utf-8", "replace").strip().replace("_", " ")
+            if not title or title == "page_title":
+                continue
+            yield {
+                "source": kind, "lang": lang, "id": "", "title": title,
+                "slug": title.replace(" ", "_"),
+                "url": f"https://{host}/wiki/" + title.replace(" ", "_"),
+                "license": "CC BY-SA 4.0", "body": title,
+            }
 
 def pick(d, *keys):
     for k in keys:
@@ -126,13 +156,21 @@ def run(kind, inp, out, limit):
     # Bulk-load tuning: index is rebuilt from scratch, crash safety not needed.
     db.executescript("PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;"
                      "PRAGMA cache_size=-262144; PRAGMA temp_store=MEMORY;")
-    db.executescript("""
+    # Chinese has no word spaces: trigram tokenizer gives substring FTS
+    # (queries >=3 chars; exact/prefix title tiers cover shorter queries).
+    tokenizer = ", tokenize='trigram'" if kind == "zhwiki" else ""
+    db.executescript(f"""
       DROP TABLE IF EXISTS articles; DROP TABLE IF EXISTS articles_fts;
       CREATE TABLE articles(id TEXT, source TEXT, lang TEXT, title TEXT,
                             slug TEXT, url TEXT, license TEXT, body TEXT);
-      CREATE VIRTUAL TABLE articles_fts USING fts5(title, body);
+      CREATE VIRTUAL TABLE articles_fts USING fts5(title, body{tokenizer});
     """)
-    it = iter_fawiki(inp) if kind == "fawiki" else iter_grokipedia(inp)
+    if kind in WIKIS:
+        it = iter_wiki(inp, kind)
+    elif kind == "enwiki-titles":
+        it = iter_titles(inp, kind)
+    else:
+        it = iter_grokipedia(inp)
     n = shard_no = in_shard = 0
     fh = open(out / f"articles-{shard_no:05d}.ndjson", "w", encoding="utf-8")
     t0 = time.time()
@@ -173,7 +211,7 @@ def run(kind, inp, out, limit):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("kind", choices=["fawiki", "grokipedia"])
+    p.add_argument("kind", choices=[*WIKIS, "enwiki-titles", "grokipedia"])
     p.add_argument("--input", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--limit", type=int, default=0, help="0 = all")
