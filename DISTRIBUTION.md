@@ -62,7 +62,7 @@ lives in dataset/release storage, checksummed, in <2 GiB shards.
 | Corpus | Raw dump | Articles | Local NDJSON+FTS |
 |---|---|---|---|
 | fa (done) | 1.63 GB multistream | 1,116,959 | ~11 GB (index 7.3 GB) |
-| zh | 3.47 GB articles | ~1.4M expected | TBD after import |
+| zh (done) | 3.47 GB articles | 1,568,460 | 17 GB (index 12 GB, 32 shards) |
 | simple | 0.36 GB articles | 286,913 | 1.8 GB (index 1.3 GB) |
 | en titles (ns0) | 0.11 GB | 19,399,829 titles incl. redirects | title-only index |
 | en full (skipped) | 26.0 GB articles | ~7M | use HF streaming (15.2 GB clean) instead |
