@@ -154,11 +154,13 @@ def run(kind, inp, out, limit):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(out / "index.sqlite")
     # Bulk-load tuning: index is rebuilt from scratch, crash safety not needed.
-    db.executescript("PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;"
+    db.executescript("PRAGMA journal_mode=WAL; PRAGMA synchronous=OFF; PRAGMA wal_autocheckpoint=0;"
                      "PRAGMA cache_size=-262144; PRAGMA temp_store=MEMORY;")
-    # Chinese has no word spaces: trigram tokenizer gives substring FTS
-    # (queries >=3 chars; exact/prefix title tiers cover shorter queries).
-    tokenizer = ", tokenize='trigram'" if kind == "zhwiki" else ""
+    # NOTE: FTS5 trigram for zh was measured ~130 articles/s (3h+ import,
+    # huge WAL) on 2026-12-29, so zh uses default unicode61 like fa.
+    # Exact/prefix title tiers work for Chinese; body FTS matches whole
+    # CJK runs. Revisit with a segmented index if substring search is needed.
+    tokenizer = ""
     db.executescript(f"""
       DROP TABLE IF EXISTS articles; DROP TABLE IF EXISTS articles_fts;
       CREATE TABLE articles(id TEXT, source TEXT, lang TEXT, title TEXT,

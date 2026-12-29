@@ -35,7 +35,7 @@ curl -O https://dumps.wikimedia.org/enwiki/20261201/enwiki-20261201-all-titles-i
 python3 scripts/import_dump.py enwiki-titles --input enwiki-20261201-all-titles-in-ns0.gz --out data/enwiki-titles
 ```
 
-zh index uses FTS5 trigram tokenizer (Chinese has no word spaces;
+zh index uses default unicode61 FTS (trigram measured ~130 articles/s, too slow);
 substring search for queries >=3 chars, exact/prefix title tiers below that).
 Distribution/mirroring design: see DISTRIBUTION.md.
 
