@@ -141,7 +141,43 @@
       "license": "CC BY-SA 4.0",
       "source_url": "https://dumps.wikimedia.org/simplewiki/20261201/simplewiki-20261201-pages-articles.xml.bz2",
       "source_sha1": "45d9dbd784f43f9d046787f218cc9adb7cac0e1b",
-      "mirror": null
+      "mirror": {
+        "type": "github-release",
+        "repo": "imanbarati/wiki-atlas-data-1",
+        "tag": "simple-20261201",
+        "shards": [
+          {
+            "file": "articles-00000.ndjson.gz",
+            "bytes": 38908613,
+            "sha256": "46e6f5b34c78ce43dbd349ce0405087ee17d0c5e35d60304291db144de739b4d"
+          },
+          {
+            "file": "articles-00001.ndjson.gz",
+            "bytes": 32651427,
+            "sha256": "63e9e76ab3eec2d94f85ded6521d8196d3b48281d1d0ec3bf9ce7cbb459ad58f"
+          },
+          {
+            "file": "articles-00002.ndjson.gz",
+            "bytes": 23812271,
+            "sha256": "e742290d3f623e82d7bcf31ad39e3f2f9784673b5d92f639d583bb7b14425ca8"
+          },
+          {
+            "file": "articles-00003.ndjson.gz",
+            "bytes": 18474116,
+            "sha256": "4f2a134a535d2af1931a3250819a4d2739e307ac14d389d6fc93550343fc0283"
+          },
+          {
+            "file": "articles-00004.ndjson.gz",
+            "bytes": 22231287,
+            "sha256": "000cac7fec9d86ddba73fc75c7c86af21854addd1e08f3070a00231ecacbac53"
+          },
+          {
+            "file": "articles-00005.ndjson.gz",
+            "bytes": 21795918,
+            "sha256": "636f39d8df6eb3d28eebfcb7020f33fdea7bc4708e2f1966fcc8d989e094344e"
+          }
+        ]
+      }
     },
     {
       "kind": "zhwiki",
